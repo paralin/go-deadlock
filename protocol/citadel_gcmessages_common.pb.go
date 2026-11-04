@@ -3368,6 +3368,7 @@ type CSOCitadelHideoutLobby_Member struct {
 	AccountId                *uint32 `protobuf:"varint,1,opt,name=account_id,json=accountId" json:"accountId,omitempty"`
 	HideoutHolidayAward_2024 *bool   `protobuf:"varint,30,opt,name=hideout_holiday_award_2024,json=hideoutHolidayAward2024" json:"hideoutHolidayAward2024,omitempty"`
 	HideoutHolidayAward_2025 *bool   `protobuf:"varint,32,opt,name=hideout_holiday_award_2025,json=hideoutHolidayAward2025" json:"hideoutHolidayAward2025,omitempty"`
+	RankedSeason_1SeasonRank *uint32 `protobuf:"varint,33,opt,name=ranked_season_1_season_rank,json=rankedSeason1SeasonRank" json:"rankedSeason1SeasonRank,omitempty"`
 }
 
 func (x *CSOCitadelHideoutLobby_Member) Reset() {
@@ -3395,6 +3396,13 @@ func (x *CSOCitadelHideoutLobby_Member) GetHideoutHolidayAward_2025() bool {
 		return *x.HideoutHolidayAward_2025
 	}
 	return false
+}
+
+func (x *CSOCitadelHideoutLobby_Member) GetRankedSeason_1SeasonRank() uint32 {
+	if x != nil && x.RankedSeason_1SeasonRank != nil {
+		return *x.RankedSeason_1SeasonRank
+	}
+	return 0
 }
 
 type CLobbyData_PostMatchSurvey_PlayerSurvey struct {
@@ -3650,12 +3658,13 @@ func (x *CSOCitadelParty_PrivateLobbySettings) GetCorruptedItemShopSpawnMinutes(
 }
 
 type CSOCitadelParty_RankedScores struct {
-	unknownFields    []byte
-	RankType         *ECitadelRankedType `protobuf:"varint,1,opt,name=rank_type,json=rankType,def=0" json:"rankType,omitempty"`
-	RankInterval     *uint32             `protobuf:"varint,2,opt,name=rank_interval,json=rankInterval" json:"rankInterval,omitempty"`
-	RankDisplayBadge *uint32             `protobuf:"varint,3,opt,name=rank_display_badge,json=rankDisplayBadge" json:"rankDisplayBadge,omitempty"`
-	UnlockedHeroes   []uint32            `protobuf:"varint,5,rep,name=unlocked_heroes,json=unlockedHeroes" json:"unlockedHeroes,omitempty"`
-	InCalibration    *bool               `protobuf:"varint,6,opt,name=in_calibration,json=inCalibration" json:"inCalibration,omitempty"`
+	unknownFields       []byte
+	RankType            *ECitadelRankedType `protobuf:"varint,1,opt,name=rank_type,json=rankType,def=0" json:"rankType,omitempty"`
+	RankInterval        *uint32             `protobuf:"varint,2,opt,name=rank_interval,json=rankInterval" json:"rankInterval,omitempty"`
+	RankDisplayBadge    *uint32             `protobuf:"varint,3,opt,name=rank_display_badge,json=rankDisplayBadge" json:"rankDisplayBadge,omitempty"`
+	UnlockedHeroes      []uint32            `protobuf:"varint,5,rep,name=unlocked_heroes,json=unlockedHeroes" json:"unlockedHeroes,omitempty"`
+	InCalibration       *bool               `protobuf:"varint,6,opt,name=in_calibration,json=inCalibration" json:"inCalibration,omitempty"`
+	MaxRankDisplayBadge *uint32             `protobuf:"varint,7,opt,name=max_rank_display_badge,json=maxRankDisplayBadge" json:"maxRankDisplayBadge,omitempty"`
 }
 
 // Default values for CSOCitadelParty_RankedScores fields.
@@ -3702,6 +3711,13 @@ func (x *CSOCitadelParty_RankedScores) GetInCalibration() bool {
 		return *x.InCalibration
 	}
 	return false
+}
+
+func (x *CSOCitadelParty_RankedScores) GetMaxRankDisplayBadge() uint32 {
+	if x != nil && x.MaxRankDisplayBadge != nil {
+		return *x.MaxRankDisplayBadge
+	}
+	return 0
 }
 
 type CSOCitadelParty_Member struct {
@@ -6173,6 +6189,7 @@ func (m *CSOCitadelHideoutLobby_Member) CloneVT() *CSOCitadelHideoutLobby_Member
 	r.AccountId = protobuf_go_lite.ClonePtr(m.AccountId)
 	r.HideoutHolidayAward_2024 = protobuf_go_lite.ClonePtr(m.HideoutHolidayAward_2024)
 	r.HideoutHolidayAward_2025 = protobuf_go_lite.ClonePtr(m.HideoutHolidayAward_2025)
+	r.RankedSeason_1SeasonRank = protobuf_go_lite.ClonePtr(m.RankedSeason_1SeasonRank)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -6474,6 +6491,7 @@ func (m *CSOCitadelParty_RankedScores) CloneVT() *CSOCitadelParty_RankedScores {
 	r.RankDisplayBadge = protobuf_go_lite.ClonePtr(m.RankDisplayBadge)
 	r.UnlockedHeroes = protobuf_go_lite.CloneSlice(m.UnlockedHeroes)
 	r.InCalibration = protobuf_go_lite.ClonePtr(m.InCalibration)
+	r.MaxRankDisplayBadge = protobuf_go_lite.ClonePtr(m.MaxRankDisplayBadge)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -7815,6 +7833,9 @@ func (this *CSOCitadelHideoutLobby_Member) EqualVT(that *CSOCitadelHideoutLobby_
 	if !protobuf_go_lite.EqualPtr(this.HideoutHolidayAward_2025, that.HideoutHolidayAward_2025) {
 		return false
 	}
+	if !protobuf_go_lite.EqualPtr(this.RankedSeason_1SeasonRank, that.RankedSeason_1SeasonRank) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -8268,6 +8289,9 @@ func (this *CSOCitadelParty_RankedScores) EqualVT(that *CSOCitadelParty_RankedSc
 		return false
 	}
 	if !protobuf_go_lite.EqualPtr(this.InCalibration, that.InCalibration) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.MaxRankDisplayBadge, that.MaxRankDisplayBadge) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -10601,6 +10625,13 @@ func (m *CSOCitadelHideoutLobby_Member) MarshalToSizedBufferVT(dAtA []byte) (int
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
 	}
+	if m.RankedSeason_1SeasonRank != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.RankedSeason_1SeasonRank))
+		i--
+		dAtA[i] = 0x2
+		i--
+		dAtA[i] = 0x88
+	}
 	if m.HideoutHolidayAward_2025 != nil {
 		i = protobuf_go_lite.EncodeBool(dAtA, i, *m.HideoutHolidayAward_2025)
 		i--
@@ -11477,6 +11508,11 @@ func (m *CSOCitadelParty_RankedScores) MarshalToSizedBufferVT(dAtA []byte) (int,
 	_ = l
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
+	}
+	if m.MaxRankDisplayBadge != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.MaxRankDisplayBadge))
+		i--
+		dAtA[i] = 0x38
 	}
 	if m.InCalibration != nil {
 		i = protobuf_go_lite.EncodeBool(dAtA, i, *m.InCalibration)
@@ -15913,6 +15949,7 @@ func (m *CSOCitadelHideoutLobby_Member) SizeVT() (n int) {
 	n += protobuf_go_lite.SizeVarintPtr(1, m.AccountId)
 	n += protobuf_go_lite.SizeBoolPtr(2, m.HideoutHolidayAward_2024)
 	n += protobuf_go_lite.SizeBoolPtr(2, m.HideoutHolidayAward_2025)
+	n += protobuf_go_lite.SizeVarintPtr(2, m.RankedSeason_1SeasonRank)
 	n += len(m.unknownFields)
 	return n
 }
@@ -16161,6 +16198,7 @@ func (m *CSOCitadelParty_RankedScores) SizeVT() (n int) {
 	n += protobuf_go_lite.SizeVarintPtr(1, m.RankDisplayBadge)
 	n += protobuf_go_lite.SizeVarintSlice(1, m.UnlockedHeroes)
 	n += protobuf_go_lite.SizeBoolPtr(1, m.InCalibration)
+	n += protobuf_go_lite.SizeVarintPtr(1, m.MaxRankDisplayBadge)
 	n += len(m.unknownFields)
 	return n
 }
@@ -17475,6 +17513,10 @@ func (x *CSOCitadelHideoutLobby_Member) MarshalProtoText() string {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "hideout_holiday_award_2025")
 		protobuf_go_lite.TextWriteBool(&sb, *x.HideoutHolidayAward_2025)
 	}
+	if x.RankedSeason_1SeasonRank != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "ranked_season_1_season_rank")
+		protobuf_go_lite.TextWriteUint(&sb, *x.RankedSeason_1SeasonRank)
+	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
 
@@ -17970,6 +18012,10 @@ func (x *CSOCitadelParty_RankedScores) MarshalProtoText() string {
 	if x.InCalibration != nil {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "in_calibration")
 		protobuf_go_lite.TextWriteBool(&sb, *x.InCalibration)
+	}
+	if x.MaxRankDisplayBadge != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "max_rank_display_badge")
+		protobuf_go_lite.TextWriteUint(&sb, *x.MaxRankDisplayBadge)
 	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
@@ -20853,6 +20899,16 @@ func (m *CSOCitadelHideoutLobby_Member) UnmarshalVT(dAtA []byte) error {
 			}
 			b := bool(v)
 			m.HideoutHolidayAward_2025 = &b
+		case 33:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field RankedSeason_1SeasonRank", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.RankedSeason_1SeasonRank = &v
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
@@ -22285,6 +22341,16 @@ func (m *CSOCitadelParty_RankedScores) UnmarshalVT(dAtA []byte) error {
 			}
 			b := bool(v)
 			m.InCalibration = &b
+		case 7:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MaxRankDisplayBadge", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.MaxRankDisplayBadge = &v
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
