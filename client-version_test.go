@@ -33,3 +33,22 @@ func TestClientVersionUpdated(t *testing.T) {
 		t.Fatalf("emitted %#v, want client version 6727", emitted[0])
 	}
 }
+
+// TestSayHelloVersion checks that a hello carries the version it is given, so
+// the GC can tell the session when it replaces that build, and that version 0
+// leaves the hello unversioned.
+func TestSayHelloVersion(t *testing.T) {
+	logger := logrus.New()
+	logger.SetOutput(io.Discard)
+	transport := &requestCoordinator{writes: make(chan gamecoordinator.IGCMsg, 2)}
+	client := NewWithCoordinator(transport, func(any) {}, logger)
+	t.Cleanup(client.Close)
+
+	for _, version := range []uint32{6868, 0} {
+		client.SayHello(version)
+		hello, ok := (<-transport.writes).(*gamecoordinator.GCMsgProtobuf).Body.(*gcsm.CMsgClientHello)
+		if !ok || hello.GetVersion() != version || (version == 0) != (hello.Version == nil) {
+			t.Fatalf("SayHello(%d) wrote %v", version, hello)
+		}
+	}
+}

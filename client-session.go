@@ -31,14 +31,23 @@ func (d *Deadlock) SetPlaying(playing bool) {
 	d.coordinator.SetGamesPlayed(AppID)
 }
 
-// SayHello requests a GC session with the supplied shared-object cache versions.
-func (d *Deadlock) SayHello(haveCacheVersions ...*gcsm.CMsgSOCacheHaveVersion) {
-	d.write(uint32(gcsm.EGCBaseClientMsg_k_EMsgGCClientHello), &gcsm.CMsgClientHello{
+// SayHello requests a GC session as a client of the game version, with the
+// supplied shared-object cache versions. Pass the newest version the GC has
+// reported, from a welcome or ClientVersionUpdated, or 0 before it reported
+// one, which leaves the hello unversioned. The game client sends its own
+// build here; the GC answers a client whose build it no longer serves with
+// CMsgGCClientVersionUpdated, which reaches consumers as ClientVersionUpdated.
+func (d *Deadlock) SayHello(version uint32, haveCacheVersions ...*gcsm.CMsgSOCacheHaveVersion) {
+	hello := &gcsm.CMsgClientHello{
 		ClientLauncher:      gcsm.PartnerAccountType_PARTNER_NONE.Enum(),
 		Engine:              gcsm.ESourceEngine_k_ESE_Source2.Enum(),
 		ClientSessionNeed:   new(uint32(104)),
 		SocacheHaveVersions: haveCacheVersions,
-	})
+	}
+	if version != 0 {
+		hello.Version = &version
+	}
+	d.write(uint32(gcsm.EGCBaseClientMsg_k_EMsgGCClientHello), hello)
 }
 
 // handleClientWelcome admits requests, then fills the caches the welcome carries.
