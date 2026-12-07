@@ -101,6 +101,7 @@ const (
 	ECitadelMatchMode_k_ECitadelMatchMode_Tutorial           ECitadelMatchMode = 6
 	ECitadelMatchMode_k_ECitadelMatchMode_HeroLabs           ECitadelMatchMode = 7
 	ECitadelMatchMode_k_ECitadelMatchMode_NewPlayerPlacement ECitadelMatchMode = 8
+	ECitadelMatchMode_k_ECitadelMatchMode_DevMM1             ECitadelMatchMode = 9
 )
 
 // Enum value maps for ECitadelMatchMode.
@@ -115,6 +116,7 @@ var (
 		6: "k_ECitadelMatchMode_Tutorial",
 		7: "k_ECitadelMatchMode_HeroLabs",
 		8: "k_ECitadelMatchMode_NewPlayerPlacement",
+		9: "k_ECitadelMatchMode_DevMM1",
 	}
 	ECitadelMatchMode_value = map[string]int32{
 		"k_ECitadelMatchMode_Invalid":            0,
@@ -126,6 +128,7 @@ var (
 		"k_ECitadelMatchMode_Tutorial":           6,
 		"k_ECitadelMatchMode_HeroLabs":           7,
 		"k_ECitadelMatchMode_NewPlayerPlacement": 8,
+		"k_ECitadelMatchMode_DevMM1":             9,
 	}
 )
 
