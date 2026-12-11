@@ -1565,6 +1565,7 @@ const (
 	CMsgClientToGCPartyAction_k_eSetCorruptedItemShopSpawnTime CMsgClientToGCPartyAction_EAction = 26
 	CMsgClientToGCPartyAction_k_eSetActiveCabal                CMsgClientToGCPartyAction_EAction = 27
 	CMsgClientToGCPartyAction_k_eSetCabalMMTier                CMsgClientToGCPartyAction_EAction = 28
+	CMsgClientToGCPartyAction_k_eSetChristmasBrokerDisabled    CMsgClientToGCPartyAction_EAction = 29
 )
 
 // Enum value maps for CMsgClientToGCPartyAction_EAction.
@@ -1594,6 +1595,7 @@ var (
 		26: "k_eSetCorruptedItemShopSpawnTime",
 		27: "k_eSetActiveCabal",
 		28: "k_eSetCabalMMTier",
+		29: "k_eSetChristmasBrokerDisabled",
 	}
 	CMsgClientToGCPartyAction_EAction_value = map[string]int32{
 		"k_eKickUser":                      1,
@@ -1620,6 +1622,7 @@ var (
 		"k_eSetCorruptedItemShopSpawnTime": 26,
 		"k_eSetActiveCabal":                27,
 		"k_eSetCabalMMTier":                28,
+		"k_eSetChristmasBrokerDisabled":    29,
 	}
 )
 
@@ -2463,6 +2466,7 @@ const (
 	CMsgClientToGCDevAction_k_eExonerateAccount     CMsgClientToGCDevAction_EAction = 12
 	CMsgClientToGCDevAction_k_eRequireAccountInMM   CMsgClientToGCDevAction_EAction = 13
 	CMsgClientToGCDevAction_k_eResetAccountSurvey   CMsgClientToGCDevAction_EAction = 14
+	CMsgClientToGCDevAction_k_eModifyAccountStat    CMsgClientToGCDevAction_EAction = 15
 )
 
 // Enum value maps for CMsgClientToGCDevAction_EAction.
@@ -2481,6 +2485,7 @@ var (
 		12: "k_eExonerateAccount",
 		13: "k_eRequireAccountInMM",
 		14: "k_eResetAccountSurvey",
+		15: "k_eModifyAccountStat",
 	}
 	CMsgClientToGCDevAction_EAction_value = map[string]int32{
 		"k_eSetDeveloper":         1,
@@ -2496,6 +2501,7 @@ var (
 		"k_eExonerateAccount":     12,
 		"k_eRequireAccountInMM":   13,
 		"k_eResetAccountSurvey":   14,
+		"k_eModifyAccountStat":    15,
 	}
 )
 
@@ -4669,7 +4675,6 @@ type CSOGameAccountClient struct {
 	ReportBanUntil            *uint32                               `protobuf:"varint,13,opt,name=report_ban_until,json=reportBanUntil" json:"reportBanUntil,omitempty"`
 	PriorityTokens            *uint32                               `protobuf:"varint,15,opt,name=priority_tokens,json=priorityTokens" json:"priorityTokens,omitempty"`
 	PriorityTokenProgress     *uint32                               `protobuf:"varint,16,opt,name=priority_token_progress,json=priorityTokenProgress" json:"priorityTokenProgress,omitempty"`
-	PriorityTokensEarned      *uint32                               `protobuf:"varint,17,opt,name=priority_tokens_earned,json=priorityTokensEarned" json:"priorityTokensEarned,omitempty"`
 	BrawlWins                 *uint32                               `protobuf:"varint,18,opt,name=brawl_wins,json=brawlWins" json:"brawlWins,omitempty"`
 	BrawlLosses               *uint32                               `protobuf:"varint,19,opt,name=brawl_losses,json=brawlLosses" json:"brawlLosses,omitempty"`
 	BrawlKills                *uint32                               `protobuf:"varint,20,opt,name=brawl_kills,json=brawlKills" json:"brawlKills,omitempty"`
@@ -4789,13 +4794,6 @@ func (x *CSOGameAccountClient) GetPriorityTokens() uint32 {
 func (x *CSOGameAccountClient) GetPriorityTokenProgress() uint32 {
 	if x != nil && x.PriorityTokenProgress != nil {
 		return *x.PriorityTokenProgress
-	}
-	return 0
-}
-
-func (x *CSOGameAccountClient) GetPriorityTokensEarned() uint32 {
-	if x != nil && x.PriorityTokensEarned != nil {
-		return *x.PriorityTokensEarned
 	}
 	return 0
 }
@@ -11840,7 +11838,6 @@ func (m *CSOGameAccountClient) CloneVT() *CSOGameAccountClient {
 	r.ReportBanUntil = protobuf_go_lite.ClonePtr(m.ReportBanUntil)
 	r.PriorityTokens = protobuf_go_lite.ClonePtr(m.PriorityTokens)
 	r.PriorityTokenProgress = protobuf_go_lite.ClonePtr(m.PriorityTokenProgress)
-	r.PriorityTokensEarned = protobuf_go_lite.ClonePtr(m.PriorityTokensEarned)
 	r.BrawlWins = protobuf_go_lite.ClonePtr(m.BrawlWins)
 	r.BrawlLosses = protobuf_go_lite.ClonePtr(m.BrawlLosses)
 	r.BrawlKills = protobuf_go_lite.ClonePtr(m.BrawlKills)
@@ -15560,9 +15557,6 @@ func (this *CSOGameAccountClient) EqualVT(that *CSOGameAccountClient) bool {
 		return false
 	}
 	if !protobuf_go_lite.EqualPtr(this.PriorityTokenProgress, that.PriorityTokenProgress) {
-		return false
-	}
-	if !protobuf_go_lite.EqualPtr(this.PriorityTokensEarned, that.PriorityTokensEarned) {
 		return false
 	}
 	if !protobuf_go_lite.EqualPtr(this.BrawlWins, that.BrawlWins) {
@@ -20981,13 +20975,6 @@ func (m *CSOGameAccountClient) MarshalToSizedBufferVT(dAtA []byte) (int, error) 
 		dAtA[i] = 0x1
 		i--
 		dAtA[i] = 0x90
-	}
-	if m.PriorityTokensEarned != nil {
-		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.PriorityTokensEarned))
-		i--
-		dAtA[i] = 0x1
-		i--
-		dAtA[i] = 0x88
 	}
 	if m.PriorityTokenProgress != nil {
 		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.PriorityTokenProgress))
@@ -30571,7 +30558,6 @@ func (m *CSOGameAccountClient) SizeVT() (n int) {
 	n += protobuf_go_lite.SizeVarintPtr(1, m.ReportBanUntil)
 	n += protobuf_go_lite.SizeVarintPtr(1, m.PriorityTokens)
 	n += protobuf_go_lite.SizeVarintPtr(2, m.PriorityTokenProgress)
-	n += protobuf_go_lite.SizeVarintPtr(2, m.PriorityTokensEarned)
 	n += protobuf_go_lite.SizeVarintPtr(2, m.BrawlWins)
 	n += protobuf_go_lite.SizeVarintPtr(2, m.BrawlLosses)
 	n += protobuf_go_lite.SizeVarintPtr(2, m.BrawlKills)
@@ -33583,10 +33569,6 @@ func (x *CSOGameAccountClient) MarshalProtoText() string {
 	if x.PriorityTokenProgress != nil {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "priority_token_progress")
 		protobuf_go_lite.TextWriteUint(&sb, *x.PriorityTokenProgress)
-	}
-	if x.PriorityTokensEarned != nil {
-		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "priority_tokens_earned")
-		protobuf_go_lite.TextWriteUint(&sb, *x.PriorityTokensEarned)
 	}
 	if x.BrawlWins != nil {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "brawl_wins")
@@ -39072,16 +39054,6 @@ func (m *CSOGameAccountClient) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			m.PriorityTokenProgress = &v
-		case 17:
-			if wireType != 0 {
-				return fmt.Errorf("proto: wrong wireType = %d for field PriorityTokensEarned", wireType)
-			}
-			var v uint32
-			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
-			if err != nil {
-				return err
-			}
-			m.PriorityTokensEarned = &v
 		case 18:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field BrawlWins", wireType)

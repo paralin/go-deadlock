@@ -3372,6 +3372,10 @@ type CSOCitadelHideoutLobby_Member struct {
 	HideoutHolidayAward_2024 *bool   `protobuf:"varint,30,opt,name=hideout_holiday_award_2024,json=hideoutHolidayAward2024" json:"hideoutHolidayAward2024,omitempty"`
 	HideoutHolidayAward_2025 *bool   `protobuf:"varint,32,opt,name=hideout_holiday_award_2025,json=hideoutHolidayAward2025" json:"hideoutHolidayAward2025,omitempty"`
 	RankedSeason_1SeasonRank *uint32 `protobuf:"varint,33,opt,name=ranked_season_1_season_rank,json=rankedSeason1SeasonRank" json:"rankedSeason1SeasonRank,omitempty"`
+	HideoutXmas_2026Present1 *uint32 `protobuf:"varint,34,opt,name=hideout_xmas_2026_present1,json=hideoutXmas2026Present1" json:"hideoutXmas2026Present1,omitempty"`
+	HideoutXmas_2026Present2 *uint32 `protobuf:"varint,35,opt,name=hideout_xmas_2026_present2,json=hideoutXmas2026Present2" json:"hideoutXmas2026Present2,omitempty"`
+	HideoutXmas_2026Present3 *uint32 `protobuf:"varint,36,opt,name=hideout_xmas_2026_present3,json=hideoutXmas2026Present3" json:"hideoutXmas2026Present3,omitempty"`
+	HideoutXmas_2026Naughty  *uint32 `protobuf:"varint,37,opt,name=hideout_xmas_2026_naughty,json=hideoutXmas2026Naughty" json:"hideoutXmas2026Naughty,omitempty"`
 }
 
 func (x *CSOCitadelHideoutLobby_Member) Reset() {
@@ -3404,6 +3408,34 @@ func (x *CSOCitadelHideoutLobby_Member) GetHideoutHolidayAward_2025() bool {
 func (x *CSOCitadelHideoutLobby_Member) GetRankedSeason_1SeasonRank() uint32 {
 	if x != nil && x.RankedSeason_1SeasonRank != nil {
 		return *x.RankedSeason_1SeasonRank
+	}
+	return 0
+}
+
+func (x *CSOCitadelHideoutLobby_Member) GetHideoutXmas_2026Present1() uint32 {
+	if x != nil && x.HideoutXmas_2026Present1 != nil {
+		return *x.HideoutXmas_2026Present1
+	}
+	return 0
+}
+
+func (x *CSOCitadelHideoutLobby_Member) GetHideoutXmas_2026Present2() uint32 {
+	if x != nil && x.HideoutXmas_2026Present2 != nil {
+		return *x.HideoutXmas_2026Present2
+	}
+	return 0
+}
+
+func (x *CSOCitadelHideoutLobby_Member) GetHideoutXmas_2026Present3() uint32 {
+	if x != nil && x.HideoutXmas_2026Present3 != nil {
+		return *x.HideoutXmas_2026Present3
+	}
+	return 0
+}
+
+func (x *CSOCitadelHideoutLobby_Member) GetHideoutXmas_2026Naughty() uint32 {
+	if x != nil && x.HideoutXmas_2026Naughty != nil {
+		return *x.HideoutXmas_2026Naughty
 	}
 	return 0
 }
@@ -3589,6 +3621,7 @@ type CSOCitadelParty_PrivateLobbySettings struct {
 	AvailableRegions              []*CSOCitadelParty_ServerRegion     `protobuf:"bytes,8,rep,name=available_regions,json=availableRegions" json:"availableRegions,omitempty"`
 	DuplicateHeroesEnabled        *bool                               `protobuf:"varint,9,opt,name=duplicate_heroes_enabled,json=duplicateHeroesEnabled" json:"duplicateHeroesEnabled,omitempty"`
 	CorruptedItemShopSpawnMinutes *uint32                             `protobuf:"varint,10,opt,name=corrupted_item_shop_spawn_minutes,json=corruptedItemShopSpawnMinutes" json:"corruptedItemShopSpawnMinutes,omitempty"`
+	ChristmasBrokerDisabled       *bool                               `protobuf:"varint,11,opt,name=christmas_broker_disabled,json=christmasBrokerDisabled" json:"christmasBrokerDisabled,omitempty"`
 }
 
 func (x *CSOCitadelParty_PrivateLobbySettings) Reset() {
@@ -3658,6 +3691,13 @@ func (x *CSOCitadelParty_PrivateLobbySettings) GetCorruptedItemShopSpawnMinutes(
 		return *x.CorruptedItemShopSpawnMinutes
 	}
 	return 0
+}
+
+func (x *CSOCitadelParty_PrivateLobbySettings) GetChristmasBrokerDisabled() bool {
+	if x != nil && x.ChristmasBrokerDisabled != nil {
+		return *x.ChristmasBrokerDisabled
+	}
+	return false
 }
 
 type CSOCitadelParty_RankedScores struct {
@@ -6193,6 +6233,10 @@ func (m *CSOCitadelHideoutLobby_Member) CloneVT() *CSOCitadelHideoutLobby_Member
 	r.HideoutHolidayAward_2024 = protobuf_go_lite.ClonePtr(m.HideoutHolidayAward_2024)
 	r.HideoutHolidayAward_2025 = protobuf_go_lite.ClonePtr(m.HideoutHolidayAward_2025)
 	r.RankedSeason_1SeasonRank = protobuf_go_lite.ClonePtr(m.RankedSeason_1SeasonRank)
+	r.HideoutXmas_2026Present1 = protobuf_go_lite.ClonePtr(m.HideoutXmas_2026Present1)
+	r.HideoutXmas_2026Present2 = protobuf_go_lite.ClonePtr(m.HideoutXmas_2026Present2)
+	r.HideoutXmas_2026Present3 = protobuf_go_lite.ClonePtr(m.HideoutXmas_2026Present3)
+	r.HideoutXmas_2026Naughty = protobuf_go_lite.ClonePtr(m.HideoutXmas_2026Naughty)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -6474,6 +6518,7 @@ func (m *CSOCitadelParty_PrivateLobbySettings) CloneVT() *CSOCitadelParty_Privat
 	r.AvailableRegions = protobuf_go_lite.CloneVTSlice(m.AvailableRegions)
 	r.DuplicateHeroesEnabled = protobuf_go_lite.ClonePtr(m.DuplicateHeroesEnabled)
 	r.CorruptedItemShopSpawnMinutes = protobuf_go_lite.ClonePtr(m.CorruptedItemShopSpawnMinutes)
+	r.ChristmasBrokerDisabled = protobuf_go_lite.ClonePtr(m.ChristmasBrokerDisabled)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -7839,6 +7884,18 @@ func (this *CSOCitadelHideoutLobby_Member) EqualVT(that *CSOCitadelHideoutLobby_
 	if !protobuf_go_lite.EqualPtr(this.RankedSeason_1SeasonRank, that.RankedSeason_1SeasonRank) {
 		return false
 	}
+	if !protobuf_go_lite.EqualPtr(this.HideoutXmas_2026Present1, that.HideoutXmas_2026Present1) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.HideoutXmas_2026Present2, that.HideoutXmas_2026Present2) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.HideoutXmas_2026Present3, that.HideoutXmas_2026Present3) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.HideoutXmas_2026Naughty, that.HideoutXmas_2026Naughty) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -8260,6 +8317,9 @@ func (this *CSOCitadelParty_PrivateLobbySettings) EqualVT(that *CSOCitadelParty_
 		return false
 	}
 	if !protobuf_go_lite.EqualPtr(this.CorruptedItemShopSpawnMinutes, that.CorruptedItemShopSpawnMinutes) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.ChristmasBrokerDisabled, that.ChristmasBrokerDisabled) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -10628,6 +10688,34 @@ func (m *CSOCitadelHideoutLobby_Member) MarshalToSizedBufferVT(dAtA []byte) (int
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
 	}
+	if m.HideoutXmas_2026Naughty != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.HideoutXmas_2026Naughty))
+		i--
+		dAtA[i] = 0x2
+		i--
+		dAtA[i] = 0xa8
+	}
+	if m.HideoutXmas_2026Present3 != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.HideoutXmas_2026Present3))
+		i--
+		dAtA[i] = 0x2
+		i--
+		dAtA[i] = 0xa0
+	}
+	if m.HideoutXmas_2026Present2 != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.HideoutXmas_2026Present2))
+		i--
+		dAtA[i] = 0x2
+		i--
+		dAtA[i] = 0x98
+	}
+	if m.HideoutXmas_2026Present1 != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.HideoutXmas_2026Present1))
+		i--
+		dAtA[i] = 0x2
+		i--
+		dAtA[i] = 0x90
+	}
 	if m.RankedSeason_1SeasonRank != nil {
 		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.RankedSeason_1SeasonRank))
 		i--
@@ -11420,6 +11508,11 @@ func (m *CSOCitadelParty_PrivateLobbySettings) MarshalToSizedBufferVT(dAtA []byt
 	_ = l
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
+	}
+	if m.ChristmasBrokerDisabled != nil {
+		i = protobuf_go_lite.EncodeBool(dAtA, i, *m.ChristmasBrokerDisabled)
+		i--
+		dAtA[i] = 0x58
 	}
 	if m.CorruptedItemShopSpawnMinutes != nil {
 		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.CorruptedItemShopSpawnMinutes))
@@ -15953,6 +16046,10 @@ func (m *CSOCitadelHideoutLobby_Member) SizeVT() (n int) {
 	n += protobuf_go_lite.SizeBoolPtr(2, m.HideoutHolidayAward_2024)
 	n += protobuf_go_lite.SizeBoolPtr(2, m.HideoutHolidayAward_2025)
 	n += protobuf_go_lite.SizeVarintPtr(2, m.RankedSeason_1SeasonRank)
+	n += protobuf_go_lite.SizeVarintPtr(2, m.HideoutXmas_2026Present1)
+	n += protobuf_go_lite.SizeVarintPtr(2, m.HideoutXmas_2026Present2)
+	n += protobuf_go_lite.SizeVarintPtr(2, m.HideoutXmas_2026Present3)
+	n += protobuf_go_lite.SizeVarintPtr(2, m.HideoutXmas_2026Naughty)
 	n += len(m.unknownFields)
 	return n
 }
@@ -16186,6 +16283,7 @@ func (m *CSOCitadelParty_PrivateLobbySettings) SizeVT() (n int) {
 	}
 	n += protobuf_go_lite.SizeBoolPtr(1, m.DuplicateHeroesEnabled)
 	n += protobuf_go_lite.SizeVarintPtr(1, m.CorruptedItemShopSpawnMinutes)
+	n += protobuf_go_lite.SizeBoolPtr(1, m.ChristmasBrokerDisabled)
 	n += len(m.unknownFields)
 	return n
 }
@@ -17520,6 +17618,22 @@ func (x *CSOCitadelHideoutLobby_Member) MarshalProtoText() string {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "ranked_season_1_season_rank")
 		protobuf_go_lite.TextWriteUint(&sb, *x.RankedSeason_1SeasonRank)
 	}
+	if x.HideoutXmas_2026Present1 != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "hideout_xmas_2026_present1")
+		protobuf_go_lite.TextWriteUint(&sb, *x.HideoutXmas_2026Present1)
+	}
+	if x.HideoutXmas_2026Present2 != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "hideout_xmas_2026_present2")
+		protobuf_go_lite.TextWriteUint(&sb, *x.HideoutXmas_2026Present2)
+	}
+	if x.HideoutXmas_2026Present3 != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "hideout_xmas_2026_present3")
+		protobuf_go_lite.TextWriteUint(&sb, *x.HideoutXmas_2026Present3)
+	}
+	if x.HideoutXmas_2026Naughty != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "hideout_xmas_2026_naughty")
+		protobuf_go_lite.TextWriteUint(&sb, *x.HideoutXmas_2026Naughty)
+	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
 
@@ -17981,6 +18095,10 @@ func (x *CSOCitadelParty_PrivateLobbySettings) MarshalProtoText() string {
 	if x.CorruptedItemShopSpawnMinutes != nil {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "corrupted_item_shop_spawn_minutes")
 		protobuf_go_lite.TextWriteUint(&sb, *x.CorruptedItemShopSpawnMinutes)
+	}
+	if x.ChristmasBrokerDisabled != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "christmas_broker_disabled")
+		protobuf_go_lite.TextWriteBool(&sb, *x.ChristmasBrokerDisabled)
 	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
@@ -20912,6 +21030,46 @@ func (m *CSOCitadelHideoutLobby_Member) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			m.RankedSeason_1SeasonRank = &v
+		case 34:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HideoutXmas_2026Present1", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.HideoutXmas_2026Present1 = &v
+		case 35:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HideoutXmas_2026Present2", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.HideoutXmas_2026Present2 = &v
+		case 36:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HideoutXmas_2026Present3", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.HideoutXmas_2026Present3 = &v
+		case 37:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HideoutXmas_2026Naughty", wireType)
+			}
+			var v uint32
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintUint32(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			m.HideoutXmas_2026Naughty = &v
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
@@ -22228,6 +22386,17 @@ func (m *CSOCitadelParty_PrivateLobbySettings) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			m.CorruptedItemShopSpawnMinutes = &v
+		case 11:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ChristmasBrokerDisabled", wireType)
+			}
+			var v bool
+			v, iNdEx, err = protobuf_go_lite.DecodeVarintBool(dAtA, iNdEx)
+			if err != nil {
+				return err
+			}
+			b := bool(v)
+			m.ChristmasBrokerDisabled = &b
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
