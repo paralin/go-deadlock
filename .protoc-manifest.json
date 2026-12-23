@@ -4,7 +4,7 @@
   "toolVersions": "protoc=embedded,protobuf-go-lite=v0.19.1-0.20261018054529-f60c4d2691ea,starpc=v0.52.3",
   "packages": {
     "github.com/paralin/go-deadlock/protocol": {
-      "hash": "eb5ea8301847757b8fa0306610bc40f326503f7e2f00dc8dfd08a5d788bc6198",
+      "hash": "13675f2dcef148cc0ee41ab305480e4894f07fcd569e07a2c4aa735da9d735b6",
       "generatedFiles": [
         "protocol/base_gcmessages.pb.go",
         "protocol/citadel_gcmessages_client.pb.go",

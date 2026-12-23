@@ -1410,6 +1410,10 @@ const (
 	CMsgMatchMetaDataContents_k_eItemCultistSacrifice CMsgMatchMetaDataContents_EGoldSource = 11
 	CMsgMatchMetaDataContents_k_eBreakable            CMsgMatchMetaDataContents_EGoldSource = 12
 	CMsgMatchMetaDataContents_k_eItemGooseEgg         CMsgMatchMetaDataContents_EGoldSource = 13
+	CMsgMatchMetaDataContents_k_eItemScroogesLedger   CMsgMatchMetaDataContents_EGoldSource = 14
+	CMsgMatchMetaDataContents_k_eItemCharityKettle    CMsgMatchMetaDataContents_EGoldSource = 15
+	CMsgMatchMetaDataContents_k_eItemSixGeeseALaying  CMsgMatchMetaDataContents_EGoldSource = 16
+	CMsgMatchMetaDataContents_k_eItemNaughtyList      CMsgMatchMetaDataContents_EGoldSource = 17
 )
 
 // Enum value maps for CMsgMatchMetaDataContents_EGoldSource.
@@ -1428,6 +1432,10 @@ var (
 		11: "k_eItemCultistSacrifice",
 		12: "k_eBreakable",
 		13: "k_eItemGooseEgg",
+		14: "k_eItemScroogesLedger",
+		15: "k_eItemCharityKettle",
+		16: "k_eItemSixGeeseALaying",
+		17: "k_eItemNaughtyList",
 	}
 	CMsgMatchMetaDataContents_EGoldSource_value = map[string]int32{
 		"k_ePlayers":              1,
@@ -1443,6 +1451,10 @@ var (
 		"k_eItemCultistSacrifice": 11,
 		"k_eBreakable":            12,
 		"k_eItemGooseEgg":         13,
+		"k_eItemScroogesLedger":   14,
+		"k_eItemCharityKettle":    15,
+		"k_eItemSixGeeseALaying":  16,
+		"k_eItemNaughtyList":      17,
 	}
 )
 
