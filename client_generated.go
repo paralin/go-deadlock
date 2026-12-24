@@ -538,9 +538,11 @@ func (d *Deadlock) GetRankData(
 func (d *Deadlock) GetSurveyQuestion(
 	ctx context.Context,
 	devForceNewQuestionType protocol.CMsgSurveyQuestion_EQuestionType,
+	context protocol.ESurveyQuestionContext,
 ) (*protocol.CMsgClientToGCGetSurveyQuestionResponse, error) {
 	req := &protocol.CMsgClientToGCGetSurveyQuestion{
 		DevForceNewQuestionType: &devForceNewQuestionType,
+		Context:                 &context,
 	}
 	resp := &protocol.CMsgClientToGCGetSurveyQuestionResponse{}
 
@@ -1587,12 +1589,14 @@ func (d *Deadlock) SubmitSurvey(
 	isSkip bool,
 	responseValue uint32,
 	devForceNewQuestionType protocol.CMsgSurveyQuestion_EQuestionType,
+	context protocol.ESurveyQuestionContext,
 ) (*protocol.CMsgClientToGCSubmitSurveyResponse, error) {
 	req := &protocol.CMsgClientToGCSubmitSurvey{
 		QuestionId:              &questionID,
 		IsSkip:                  &isSkip,
 		ResponseValue:           &responseValue,
 		DevForceNewQuestionType: &devForceNewQuestionType,
+		Context:                 &context,
 	}
 	resp := &protocol.CMsgClientToGCSubmitSurveyResponse{}
 

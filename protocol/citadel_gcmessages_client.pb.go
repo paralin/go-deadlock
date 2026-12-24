@@ -977,6 +977,45 @@ func (x ECommendType) String() string {
 	return strconv.Itoa(int(x))
 }
 
+type ESurveyQuestionContext int32
+
+const (
+	ESurveyQuestionContext_k_eSurveyQuestionContext_Invalid  ESurveyQuestionContext = 0
+	ESurveyQuestionContext_k_eSurveyQuestionContext_NormalMM ESurveyQuestionContext = 1
+	ESurveyQuestionContext_k_eSurveyQuestionContext_BrawlMM  ESurveyQuestionContext = 2
+	ESurveyQuestionContext_k_eSurveyQuestionContext_RankedMM ESurveyQuestionContext = 3
+)
+
+// Enum value maps for ESurveyQuestionContext.
+var (
+	ESurveyQuestionContext_name = map[int32]string{
+		0: "k_eSurveyQuestionContext_Invalid",
+		1: "k_eSurveyQuestionContext_NormalMM",
+		2: "k_eSurveyQuestionContext_BrawlMM",
+		3: "k_eSurveyQuestionContext_RankedMM",
+	}
+	ESurveyQuestionContext_value = map[string]int32{
+		"k_eSurveyQuestionContext_Invalid":  0,
+		"k_eSurveyQuestionContext_NormalMM": 1,
+		"k_eSurveyQuestionContext_BrawlMM":  2,
+		"k_eSurveyQuestionContext_RankedMM": 3,
+	}
+)
+
+func (x ESurveyQuestionContext) Enum() *ESurveyQuestionContext {
+	p := new(ESurveyQuestionContext)
+	*p = x
+	return p
+}
+
+func (x ESurveyQuestionContext) String() string {
+	name, valid := ESurveyQuestionContext_name[int32(x)]
+	if valid {
+		return name
+	}
+	return strconv.Itoa(int(x))
+}
+
 type CMsgCitadelCabal_EMemberState int32
 
 const (
@@ -3668,17 +3707,26 @@ func (x CMsgClientToGCChallengeCancelResponse_EResult) String() string {
 type CMsgSurveyQuestion_EQuestionType int32
 
 const (
-	CMsgSurveyQuestion_k_eInvalid         CMsgSurveyQuestion_EQuestionType = 0
-	CMsgSurveyQuestion_k_eItemPower       CMsgSurveyQuestion_EQuestionType = 1
-	CMsgSurveyQuestion_k_eItemDesign      CMsgSurveyQuestion_EQuestionType = 2
-	CMsgSurveyQuestion_k_eHeroPlayAgainst CMsgSurveyQuestion_EQuestionType = 3
-	CMsgSurveyQuestion_k_eMoreFunHero     CMsgSurveyQuestion_EQuestionType = 4
-	CMsgSurveyQuestion_k_eHeroPower       CMsgSurveyQuestion_EQuestionType = 5
-	CMsgSurveyQuestion_k_eHeroPlayAs      CMsgSurveyQuestion_EQuestionType = 6
-	CMsgSurveyQuestion_k_eHeroFrontliner  CMsgSurveyQuestion_EQuestionType = 7
-	CMsgSurveyQuestion_k_eHeroCarry       CMsgSurveyQuestion_EQuestionType = 8
-	CMsgSurveyQuestion_k_eHeroDisable     CMsgSurveyQuestion_EQuestionType = 9
-	CMsgSurveyQuestion_k_eHeroUtility     CMsgSurveyQuestion_EQuestionType = 10
+	CMsgSurveyQuestion_k_eInvalid               CMsgSurveyQuestion_EQuestionType = 0
+	CMsgSurveyQuestion_k_eItemPower             CMsgSurveyQuestion_EQuestionType = 1
+	CMsgSurveyQuestion_k_eItemDesign            CMsgSurveyQuestion_EQuestionType = 2
+	CMsgSurveyQuestion_k_eHeroPlayAgainst       CMsgSurveyQuestion_EQuestionType = 3
+	CMsgSurveyQuestion_k_eMoreFunHero           CMsgSurveyQuestion_EQuestionType = 4
+	CMsgSurveyQuestion_k_eHeroPower             CMsgSurveyQuestion_EQuestionType = 5
+	CMsgSurveyQuestion_k_eHeroPlayAs            CMsgSurveyQuestion_EQuestionType = 6
+	CMsgSurveyQuestion_k_eHeroFrontliner        CMsgSurveyQuestion_EQuestionType = 7
+	CMsgSurveyQuestion_k_eHeroCarry             CMsgSurveyQuestion_EQuestionType = 8
+	CMsgSurveyQuestion_k_eHeroDisable           CMsgSurveyQuestion_EQuestionType = 9
+	CMsgSurveyQuestion_k_eHeroUtility           CMsgSurveyQuestion_EQuestionType = 10
+	CMsgSurveyQuestion_k_eChristmasBrokerRanked CMsgSurveyQuestion_EQuestionType = 11
+	CMsgSurveyQuestion_k_eChristmasBrokerNormal CMsgSurveyQuestion_EQuestionType = 12
+	CMsgSurveyQuestion_k_eChristmasBrokerBrawl  CMsgSurveyQuestion_EQuestionType = 13
+	CMsgSurveyQuestion_k_eSimpleEventsRanked    CMsgSurveyQuestion_EQuestionType = 14
+	CMsgSurveyQuestion_k_eSimpleEventsNormal    CMsgSurveyQuestion_EQuestionType = 15
+	CMsgSurveyQuestion_k_eSimpleEventsBrawl     CMsgSurveyQuestion_EQuestionType = 16
+	CMsgSurveyQuestion_k_eChristmasFunRanked    CMsgSurveyQuestion_EQuestionType = 17
+	CMsgSurveyQuestion_k_eChristmasFunNormal    CMsgSurveyQuestion_EQuestionType = 18
+	CMsgSurveyQuestion_k_eChristmasFunBrawl     CMsgSurveyQuestion_EQuestionType = 19
 )
 
 // Enum value maps for CMsgSurveyQuestion_EQuestionType.
@@ -3695,19 +3743,37 @@ var (
 		8:  "k_eHeroCarry",
 		9:  "k_eHeroDisable",
 		10: "k_eHeroUtility",
+		11: "k_eChristmasBrokerRanked",
+		12: "k_eChristmasBrokerNormal",
+		13: "k_eChristmasBrokerBrawl",
+		14: "k_eSimpleEventsRanked",
+		15: "k_eSimpleEventsNormal",
+		16: "k_eSimpleEventsBrawl",
+		17: "k_eChristmasFunRanked",
+		18: "k_eChristmasFunNormal",
+		19: "k_eChristmasFunBrawl",
 	}
 	CMsgSurveyQuestion_EQuestionType_value = map[string]int32{
-		"k_eInvalid":         0,
-		"k_eItemPower":       1,
-		"k_eItemDesign":      2,
-		"k_eHeroPlayAgainst": 3,
-		"k_eMoreFunHero":     4,
-		"k_eHeroPower":       5,
-		"k_eHeroPlayAs":      6,
-		"k_eHeroFrontliner":  7,
-		"k_eHeroCarry":       8,
-		"k_eHeroDisable":     9,
-		"k_eHeroUtility":     10,
+		"k_eInvalid":               0,
+		"k_eItemPower":             1,
+		"k_eItemDesign":            2,
+		"k_eHeroPlayAgainst":       3,
+		"k_eMoreFunHero":           4,
+		"k_eHeroPower":             5,
+		"k_eHeroPlayAs":            6,
+		"k_eHeroFrontliner":        7,
+		"k_eHeroCarry":             8,
+		"k_eHeroDisable":           9,
+		"k_eHeroUtility":           10,
+		"k_eChristmasBrokerRanked": 11,
+		"k_eChristmasBrokerNormal": 12,
+		"k_eChristmasBrokerBrawl":  13,
+		"k_eSimpleEventsRanked":    14,
+		"k_eSimpleEventsNormal":    15,
+		"k_eSimpleEventsBrawl":     16,
+		"k_eChristmasFunRanked":    17,
+		"k_eChristmasFunNormal":    18,
+		"k_eChristmasFunBrawl":     19,
 	}
 )
 
@@ -9059,11 +9125,13 @@ func (x *CMsgSurveyQuestion) GetAnsweredQuestions() uint32 {
 type CMsgClientToGCGetSurveyQuestion struct {
 	unknownFields           []byte
 	DevForceNewQuestionType *CMsgSurveyQuestion_EQuestionType `protobuf:"varint,1,opt,name=dev_force_new_question_type,json=devForceNewQuestionType,def=0" json:"devForceNewQuestionType,omitempty"`
+	Context                 *ESurveyQuestionContext           `protobuf:"varint,2,opt,name=context,def=0" json:"context,omitempty"`
 }
 
 // Default values for CMsgClientToGCGetSurveyQuestion fields.
 const (
 	Default_CMsgClientToGCGetSurveyQuestion_DevForceNewQuestionType = CMsgSurveyQuestion_k_eInvalid
+	Default_CMsgClientToGCGetSurveyQuestion_Context                 = ESurveyQuestionContext_k_eSurveyQuestionContext_Invalid
 )
 
 func (x *CMsgClientToGCGetSurveyQuestion) Reset() {
@@ -9077,6 +9145,13 @@ func (x *CMsgClientToGCGetSurveyQuestion) GetDevForceNewQuestionType() CMsgSurve
 		return *x.DevForceNewQuestionType
 	}
 	return Default_CMsgClientToGCGetSurveyQuestion_DevForceNewQuestionType
+}
+
+func (x *CMsgClientToGCGetSurveyQuestion) GetContext() ESurveyQuestionContext {
+	if x != nil && x.Context != nil {
+		return *x.Context
+	}
+	return Default_CMsgClientToGCGetSurveyQuestion_Context
 }
 
 type CMsgClientToGCGetSurveyQuestionResponse struct {
@@ -9116,11 +9191,13 @@ type CMsgClientToGCSubmitSurvey struct {
 	IsSkip                  *bool                             `protobuf:"varint,2,opt,name=is_skip,json=isSkip" json:"isSkip,omitempty"`
 	ResponseValue           *uint32                           `protobuf:"varint,3,opt,name=response_value,json=responseValue" json:"responseValue,omitempty"`
 	DevForceNewQuestionType *CMsgSurveyQuestion_EQuestionType `protobuf:"varint,4,opt,name=dev_force_new_question_type,json=devForceNewQuestionType,def=0" json:"devForceNewQuestionType,omitempty"`
+	Context                 *ESurveyQuestionContext           `protobuf:"varint,5,opt,name=context,def=0" json:"context,omitempty"`
 }
 
 // Default values for CMsgClientToGCSubmitSurvey fields.
 const (
 	Default_CMsgClientToGCSubmitSurvey_DevForceNewQuestionType = CMsgSurveyQuestion_k_eInvalid
+	Default_CMsgClientToGCSubmitSurvey_Context                 = ESurveyQuestionContext_k_eSurveyQuestionContext_Invalid
 )
 
 func (x *CMsgClientToGCSubmitSurvey) Reset() {
@@ -9155,6 +9232,13 @@ func (x *CMsgClientToGCSubmitSurvey) GetDevForceNewQuestionType() CMsgSurveyQues
 		return *x.DevForceNewQuestionType
 	}
 	return Default_CMsgClientToGCSubmitSurvey_DevForceNewQuestionType
+}
+
+func (x *CMsgClientToGCSubmitSurvey) GetContext() ESurveyQuestionContext {
+	if x != nil && x.Context != nil {
+		return *x.Context
+	}
+	return Default_CMsgClientToGCSubmitSurvey_Context
 }
 
 type CMsgClientToGCSubmitSurveyResponse struct {
@@ -14479,6 +14563,7 @@ func (m *CMsgClientToGCGetSurveyQuestion) CloneVT() *CMsgClientToGCGetSurveyQues
 	}
 	r := new(CMsgClientToGCGetSurveyQuestion)
 	r.DevForceNewQuestionType = protobuf_go_lite.ClonePtr(m.DevForceNewQuestionType)
+	r.Context = protobuf_go_lite.ClonePtr(m.Context)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -14515,6 +14600,7 @@ func (m *CMsgClientToGCSubmitSurvey) CloneVT() *CMsgClientToGCSubmitSurvey {
 	r.IsSkip = protobuf_go_lite.ClonePtr(m.IsSkip)
 	r.ResponseValue = protobuf_go_lite.ClonePtr(m.ResponseValue)
 	r.DevForceNewQuestionType = protobuf_go_lite.ClonePtr(m.DevForceNewQuestionType)
+	r.Context = protobuf_go_lite.ClonePtr(m.Context)
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = slices.Clone(m.unknownFields)
 	}
@@ -19364,6 +19450,9 @@ func (this *CMsgClientToGCGetSurveyQuestion) EqualVT(that *CMsgClientToGCGetSurv
 	if !protobuf_go_lite.EqualPtr(this.DevForceNewQuestionType, that.DevForceNewQuestionType) {
 		return false
 	}
+	if !protobuf_go_lite.EqualPtr(this.Context, that.Context) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -19414,6 +19503,9 @@ func (this *CMsgClientToGCSubmitSurvey) EqualVT(that *CMsgClientToGCSubmitSurvey
 		return false
 	}
 	if !protobuf_go_lite.EqualPtr(this.DevForceNewQuestionType, that.DevForceNewQuestionType) {
+		return false
+	}
+	if !protobuf_go_lite.EqualPtr(this.Context, that.Context) {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -28188,6 +28280,11 @@ func (m *CMsgClientToGCGetSurveyQuestion) MarshalToSizedBufferVT(dAtA []byte) (i
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
 	}
+	if m.Context != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.Context))
+		i--
+		dAtA[i] = 0x10
+	}
 	if m.DevForceNewQuestionType != nil {
 		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.DevForceNewQuestionType))
 		i--
@@ -28271,6 +28368,11 @@ func (m *CMsgClientToGCSubmitSurvey) MarshalToSizedBufferVT(dAtA []byte) (int, e
 	_ = l
 	if m.unknownFields != nil {
 		i = protobuf_go_lite.EncodeRawBytes(dAtA, i, m.unknownFields)
+	}
+	if m.Context != nil {
+		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.Context))
+		i--
+		dAtA[i] = 0x28
 	}
 	if m.DevForceNewQuestionType != nil {
 		i = protobuf_go_lite.EncodeVarint(dAtA, i, uint64(*m.DevForceNewQuestionType))
@@ -32585,6 +32687,7 @@ func (m *CMsgClientToGCGetSurveyQuestion) SizeVT() (n int) {
 	var l int
 	_ = l
 	n += protobuf_go_lite.SizeVarintPtr(1, m.DevForceNewQuestionType)
+	n += protobuf_go_lite.SizeVarintPtr(1, m.Context)
 	n += len(m.unknownFields)
 	return n
 }
@@ -32614,6 +32717,7 @@ func (m *CMsgClientToGCSubmitSurvey) SizeVT() (n int) {
 	n += protobuf_go_lite.SizeBoolPtr(1, m.IsSkip)
 	n += protobuf_go_lite.SizeVarintPtr(1, m.ResponseValue)
 	n += protobuf_go_lite.SizeVarintPtr(1, m.DevForceNewQuestionType)
+	n += protobuf_go_lite.SizeVarintPtr(1, m.Context)
 	n += len(m.unknownFields)
 	return n
 }
@@ -33274,6 +33378,10 @@ func (x ECitadelClientAccountEvent) MarshalProtoText() string {
 }
 
 func (x ECommendType) MarshalProtoText() string {
+	return x.String()
+}
+
+func (x ESurveyQuestionContext) MarshalProtoText() string {
 	return x.String()
 }
 
@@ -37154,6 +37262,10 @@ func (x *CMsgClientToGCGetSurveyQuestion) MarshalProtoText() string {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "dev_force_new_question_type")
 		protobuf_go_lite.TextWriteStringer(&sb, x.DevForceNewQuestionType)
 	}
+	if x.Context != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "context")
+		protobuf_go_lite.TextWriteStringer(&sb, x.Context)
+	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
 
@@ -37201,6 +37313,10 @@ func (x *CMsgClientToGCSubmitSurvey) MarshalProtoText() string {
 	if x.DevForceNewQuestionType != nil {
 		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "dev_force_new_question_type")
 		protobuf_go_lite.TextWriteStringer(&sb, x.DevForceNewQuestionType)
+	}
+	if x.Context != nil {
+		protobuf_go_lite.TextWriteFieldPrefix(&sb, initialLen, "context")
+		protobuf_go_lite.TextWriteStringer(&sb, x.Context)
 	}
 	return protobuf_go_lite.TextFinishMessage(&sb)
 }
@@ -50273,6 +50389,18 @@ func (m *CMsgClientToGCGetSurveyQuestion) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			m.DevForceNewQuestionType = &v
+		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Context", wireType)
+			}
+			var v ESurveyQuestionContext
+			var _v uint64
+			_v, iNdEx, err = protobuf_go_lite.DecodeVarint(dAtA, iNdEx)
+			v = ESurveyQuestionContext(_v)
+			if err != nil {
+				return err
+			}
+			m.Context = &v
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
@@ -50429,6 +50557,18 @@ func (m *CMsgClientToGCSubmitSurvey) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			m.DevForceNewQuestionType = &v
+		case 5:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Context", wireType)
+			}
+			var v ESurveyQuestionContext
+			var _v uint64
+			_v, iNdEx, err = protobuf_go_lite.DecodeVarint(dAtA, iNdEx)
+			v = ESurveyQuestionContext(_v)
+			if err != nil {
+				return err
+			}
+			m.Context = &v
 		default:
 			iNdEx = preIndex
 			skippy, err := protobuf_go_lite.Skip(dAtA[iNdEx:])
